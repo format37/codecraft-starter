@@ -95,9 +95,9 @@ the 1 s limit, and the game pages on codecraft.day show the same chart for the s
 like this in the folder:
 
 ```json
-{"seed": 7, "game": {"Create": "Round1"},
+{"seed": 7, "game": {"Create": "Duel"},
  "players": [{"Tcp": {"host": "0.0.0.0", "port": 31001, "accept_timeout": null, "timeout": null, "token": null}},
-             "QuickStart", "QuickStart", "QuickStart"]}
+             "QuickStart"]}
 ```
 
 ```bash
@@ -107,8 +107,10 @@ docker run --rm -p 31001:31001 -v "$PWD":/game ghcr.io/format37/codecraft-runner
 ```
 
 Then start your strategy as usual. In `timing.json`, `ms` holds one list per seat with the milliseconds of every
-tick from `first_tick` on (`null` for the built-in bots). `"Round2"` plays with fog of war; `"Finals"` is 1v1 and
-takes two players.
+tick from `first_tick` on (`null` for the built-in bots). `"Duel"` is the ladder's game one against one (fog of
+war; a builder base and one builder to start with); `"FFA"` is the same game for four players and takes four in
+`players`. A start of your own is `{"Create": {"Options": {"fog_of_war": false, "melee_base": true, "ranged_base":
+true, "turret": true}}}`, with any of the four left out as on the ladder.
 
 **Where the time goes.** Profile the slow ticks with your language's profiler. In Python, `tools/profile_tick.py`
 does it without touching `main.py` or your strategy: run it instead of `main.py` (the same `host port` follow a
