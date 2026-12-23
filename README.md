@@ -4,8 +4,9 @@ A ready-to-submit strategy for **CodeCraft**, the bot-programming game of 2020, 
 [CodeCraft](https://codecraft.day) server accepts. Clone it, pick your language, make it yours.
 
 Each folder is the official 2020 client for that language (the game model, the protocol, the runner)
-with the same starter strategy dropped in. The strategy is deliberately small (about seventy lines of Python)
-and does the same thing everywhere:
+with the same starter strategy dropped in; only the Rattle client is ours, since
+[Rattle](https://github.com/anthropics/rattle) is younger than the contest. The strategy is deliberately small (about
+seventy lines of Python) and does the same thing everywhere:
 
 - builders step to the right, mining the resources in their way;
 - with enough resources and no house yet, they put up one house just right of the builder base, then repair it
@@ -30,6 +31,7 @@ gathering, building, fighting) is yours to add.
 | Python, Python (PyPy) | `python/` | `my_strategy.py` |
 | Ruby | `ruby/` | `my_strategy.rb` |
 | Rust | `rust/` | `src/my_strategy.rs` |
+| Rattle | `rattle/` | `src/my_strategy.rt` |
 | Scala | `scala/` | `src/main/scala/MyStrategy.scala` |
 
 ## Submit it
@@ -128,6 +130,6 @@ language folders, so it is never part of a submission.
 
 ## Licence
 
-The clients are the official ones from [the original repository](https://github.com/MailRuChamps/raic-2020),
+The clients, but for `rattle/`, are the official ones from [the original repository](https://github.com/MailRuChamps/raic-2020),
 GPL-3.0; this repository keeps that licence ([LICENSE](LICENSE)). The starter strategy is by the CodeCraft
 maintainers; do what you like with it.
